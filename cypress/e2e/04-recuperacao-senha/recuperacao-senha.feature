@@ -1,81 +1,34 @@
-# language: pt
 
-@cadastro
-Funcionalidade: Cadastro de usuário na Lacrei Saúde
-  Como visitante
-  Quero criar uma conta na plataforma
-  Para acessar os serviços da Lacrei Saúde
+Funcionalidade: Recuperação de senha
+  Como usuário da Lacrei Saúde
+  Quero recuperar ou redefinir minha senha
+  Para voltar a acessar minha conta
 
-  Contexto:
-    Dado que acesso a página de cadastro da Lacrei Saúde
+  Cenário: Recuperar a senha com sucesso
+    Dado que tenho uma conta ativa e acesso ao e-mail cadastrado
+    Quando seleciono "Esqueci minha senha"
+    E informo meu e-mail cadastrado
+    E clico em "Enviar link"
+    Então vejo a confirmação de envio do link
 
-  @smoke
-  Cenário: Criar conta com dados válidos
-    Quando preencho um nome civil ou social válido
-    E informo um sobrenome válido
-    E informo um e-mail válido
-    E repito o mesmo e-mail na confirmação
-    E informo uma senha que atende a todos os requisitos
-    E repito a mesma senha na confirmação
-    E aceito os termos de uso e a política de privacidade
-    E confirmo que tenho 18 anos ou mais
-    E aciono "Criar cadastro no site Lacrei Saúde"
-    Então devo visualizar a confirmação ou a próxima etapa do cadastro
+  Cenário: Solicitar recuperação sem informar e-mail
+    Quando seleciono "Esqueci minha senha"
+    E clico em "Enviar link" sem preencher o e-mail
+    Então a solicitação não é enviada
+    E vejo uma mensagem indicando que o e-mail é obrigatório
 
-  Cenário: Impedir cadastro com todos os campos obrigatórios vazios
-    Quando aciono "Criar cadastro no site Lacrei Saúde"
-    Então o cadastro não deve ser enviado
-    E cada campo obrigatório vazio deve apresentar a mensagem "Este campo é obrigatório."
+  Cenário: Solicitar recuperação com e-mail em formato inválido
+    Quando seleciono "Esqueci minha senha"
+    E informo um e-mail em formato inválido
+    E clico em "Enviar link"
+    Então a solicitação não é enviada
+    E vejo uma mensagem orientando a corrigir o formato do e-mail
 
-  Cenário: Impedir cadastro com e-mail em formato inválido
-    Quando informo "invalid-email" no campo "E-mail"
-    E tento criar o cadastro
-    Então o cadastro não deve ser enviado
-    E devo visualizar uma mensagem orientando a informar um e-mail válido
+  Cenário: Informar senhas divergentes na redefinição
+    Dado que abri um link válido de redefinição
+    Quando informo uma nova senha válida
+    E informo uma confirmação diferente
+    E tento concluir a redefinição
+    Então a senha não é alterada
+    E vejo a mensagem "Senhas incompatíveis, tente novamente."
 
-  Cenário: Impedir cadastro quando os e-mails não coincidem
-    Quando informo endereços diferentes nos campos "E-mail" e "Confirme seu e-mail"
-    E tento criar o cadastro
-    Então o cadastro não deve ser enviado
-    E devo visualizar uma mensagem indicando a divergência entre os e-mails
-
-  Cenário: Impedir cadastro com senha inferior a 8 caracteres
-    Quando informo uma senha com menos de 8 caracteres
-    Então o requisito "8 Caracteres ou mais" deve permanecer pendente
-    E o cadastro não deve ser concluído
-
-  Cenário: Impedir cadastro com senha sem letra maiúscula
-    Quando informo uma senha sem letra maiúscula, mas que atende aos demais requisitos
-    Então o requisito de letra maiúscula deve permanecer pendente
-    E o cadastro não deve ser concluído
-
-  Cenário: Impedir cadastro com senha sem letra minúscula
-    Quando informo uma senha sem letra minúscula, mas que atende aos demais requisitos
-    Então o requisito de letra minúscula deve permanecer pendente
-    E o cadastro não deve ser concluído
-
-  Cenário: Impedir cadastro com senha sem número
-    Quando informo uma senha sem número, mas que atende aos demais requisitos
-    Então o requisito de número deve permanecer pendente
-    E o cadastro não deve ser concluído
-
-  Cenário: Impedir cadastro com senha sem caractere especial
-    Quando informo uma senha sem caractere especial, mas que atende aos demais requisitos
-    Então o requisito de caractere especial deve permanecer pendente
-    E o cadastro não deve ser concluído
-
-  Cenário: Impedir cadastro quando a confirmação da senha diverge
-    Quando informo senhas diferentes nos campos "Senha" e "Confirme sua senha"
-    E tento criar o cadastro
-    Então o cadastro não deve ser enviado
-    E devo visualizar uma indicação de que as senhas precisam coincidir
-
-  Cenário: Exigir concordância com os termos de uso e a política de privacidade
-    Quando preencho os dados válidos, mas não aceito os termos
-    E aciono "Criar cadastro no site Lacrei Saúde"
-    Então o cadastro não deve ser enviado
-
-  Cenário: Exigir confirmação de maioridade
-    Quando preencho os dados válidos, mas não confirmo que tenho 18 anos ou mais
-    E aciono "Criar cadastro no site Lacrei Saúde"
-    Então o cadastro não deve ser enviado
