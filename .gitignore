@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+cypress/reports/
+.DS_Store
+
+# Local credentials — NEVER commit this file
+cypress.env.json
+
+# Local environment
+.env
+.env.*
+!.env.example
