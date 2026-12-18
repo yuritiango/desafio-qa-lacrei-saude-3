@@ -1,28 +1,31 @@
-# language: pt
 
-@pos-cadastro
-Funcionalidade: Preenchimento das informações de pós-cadastro
-  Como usuário recém-cadastrado
-  Quero responder às perguntas do pós-cadastro
-  Para concluir meu cadastro na plataforma
+Funcionalidade: Busca e contato com profissionais
+  Como paciente da Lacrei Saúde
+  Quero buscar profissionais utilizando filtros
+  Para encontrar um profissional adequado às minhas necessidades
 
-  Contexto:
-    Dado que estou na etapa de pós-cadastro
+  Cenário: Busca sem filtros
+    Dado que estou na tela de busca de profissionais
+    Quando eu clico em "Buscar" sem selecionar filtros
+    Então o sistema exibe todos os profissionais disponíveis na localidade
+    E mostra o botão "Agendar consulta"
 
-  Cenário: Impedir avanço sem selecionar uma opção obrigatória
-    Quando não seleciono nenhuma opção obrigatória
-    E clico em "Próximo"
-    Então devo permanecer na etapa de pós-cadastro
-    E devo visualizar a mensagem "Por favor, selecione uma das opções disponíveis."
+  Cenário: Busca com filtros
+    Dado que estou na tela de busca de profissionais
+    Quando eu seleciono o filtro "Bissexual"
+    E clico em "Buscar"
+    Então o sistema exibe apenas profissionais com sexualidade "Bissexual"
 
-  Cenário: Avançar com as opções obrigatórias preenchidas
-    Quando seleciono uma opção em cada pergunta obrigatória
-    E clico em "Próximo"
-    Então devo ser direcionado para a próxima etapa do fluxo
+  Cenário: Contatando o profissional
+    Dado que visualizo os profissionais encontrados
+    Quando eu seleciono um profissional
+    E clico em "Agendar atendimento"
+    Então a página carrega com a mensagem "Por segurança, confirme o número do seu celular para prosseguir no agendamento da consulta."
 
-  Cenário: Impedir avanço quando uma pergunta obrigatória não for respondida
-    Quando deixo uma pergunta obrigatória sem resposta
-    E respondo às demais perguntas obrigatórias
-    E clico em "Próximo"
-    Então devo permanecer na etapa de pós-cadastro
-    E devo visualizar a indicação de que existe uma pergunta obrigatória sem resposta
+  Cenário: Busca com combinação incomum
+    Dado que estou na tela de busca de profissionais
+    Quando eu seleciono os filtros "Transsexual" e "Gay"
+    E clico em "Buscar"
+    Então o sistema carrega a página
+    E exibe a mensagem "Não encontramos o que você procura"
+
