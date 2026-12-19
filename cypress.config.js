@@ -23,7 +23,10 @@ async function setupNodeEvents(on, config) {
 module.exports = defineConfig({
   e2e: {
     baseUrl: "https://paciente-staging.lacreisaude.com.br",
-    specPattern: "cypress/e2e/**/*.feature",
+    specPattern: [
+  "cypress/e2e/**/*.feature",
+  "cypress/e2e/**/*.cy.js",
+],
     supportFile: "cypress/support/e2e.js",
     setupNodeEvents,
     video: true,
