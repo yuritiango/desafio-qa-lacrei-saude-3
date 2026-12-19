@@ -1,140 +1,177 @@
 # Desafio QA — Lacrei Saúde
 
-Projeto de Quality Assurance com cenários Gherkin, testes manuais, automação Cypress + Cucumber, documentação de acessibilidade, performance, responsividade e pipeline CI/CD.
+Projeto de Quality Assurance desenvolvido para praticar atividades de testes de software, incluindo elaboração de cenários Gherkin, testes manuais, automação com Cypress, documentação de qualidade e integração contínua (CI/CD).
 
-> **Status:** estrutura inicial criada. Os seletores, fluxos de autenticação e alguns comportamentos esperados precisam ser confirmados no ambiente de staging antes de considerar os testes executáveis/aprovados.
+O objetivo é avaliar funcionalidades da aplicação, identificar possíveis problemas e documentar os resultados dos testes.
 
-## Repositório e ambiente
+## 🔗 Links do projeto
 
-- Aplicação de staging: https://paciente-staging.lacreisaude.com.br
-- Repositório: https://github.com/yuritiango/desafio-qa-lacrei-saude-
-- Documentação Notion: **ADICIONAR LINK PÚBLICO AQUI**
+- **Aplicação de staging:** https://paciente-staging.lacreisaude.com.br
+- **Repositório GitHub:** https://github.com/yuritiango/desafio-qa-lacrei-saude-3
+- **Documentação Notion:** https://app.notion.com/p/Desafio-QA-Lacrei-Sa-de-43acc70f70b6801da3ddd5da447ae0ed?source=copy_link
 
-## Estrutura
+## 🛠️ Tecnologias e ferramentas
+
+- Cypress — automação de testes.
+- Cucumber e Gherkin — especificação de cenários.
+- JavaScript — suporte à automação.
+- Node.js e npm — ambiente e gerenciamento de dependências.
+- Git e GitHub — versionamento.
+- GitHub Actions — integração contínua (CI/CD).
+- Lighthouse e DevTools — análise de performance.
+- Navegador e ferramentas de acessibilidade — validações manuais.
+
+## 📋 Escopo dos testes
+
+Foram trabalhados os seguintes fluxos:
+
+1. Cadastro de paciente.
+2. Pós-cadastro.
+3. Busca por profissionais.
+4. Recuperação de senha.
+
+Também foram abordados aspectos não funcionais:
+
+- Acessibilidade: navegação por teclado, leitor de tela e contraste.
+- Responsividade: avaliação em diferentes tamanhos de tela.
+- Performance: análise com Lighthouse e DevTools.
+- Testes de carga: elaboração de um plano teórico, sem execução no ambiente de staging.
+
+## 📁 Estrutura do projeto
 
 ```text
 .
-├── .github/workflows/cypress.yml
+├── .github/
+│   └── workflows/
+│       └── cypress.yml
 ├── cypress/
 │   ├── e2e/
-│   │   ├── cadastro/cadastro.feature
-│   │   ├── pos-cadastro/pos-cadastro.feature
-│   │   ├── busca/busca.feature
-│   │   └── recuperacao-senha/recuperacao-senha.feature
-│   └── support/
-│       ├── pages/
-│       └── step_definitions/
+│   │   ├── 00-smoke/
+│   │   │   └── formulario.cy.js
+│   │   ├── 01-cadastro/
+│   │   ├── 02-pos-cadastro/
+│   │   ├── 03-busca/
+│   │   └── 04-recuperacao-senha/
+│   ├── support/
+│   │   ├── pages/
+│   │   └── step_definitions/
+│   └── videos/
 ├── docs/
 ├── cypress.config.js
-├── cypress.env.example.json
+├── package.json
+├── package-lock.json
 ├── .gitignore
-└── package.json
+└── README.md
 ```
 
-## Requisitos
+## ⚙️ Como executar o projeto
 
-- Node.js 20 (recomendado para este projeto)
+### Requisitos
+
+- Node.js
 - npm
 - Git
-- Navegador Chromium/Electron instalado pelo Cypress
 
-## Instalação
+### Instalação
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/yuritiango/desafio-qa-lacrei-saude-3.git
+```
+
+Entre na pasta:
+
+```bash
+cd desafio-qa-lacrei-saude-3
+```
+
+Instale as dependências:
 
 ```bash
 npm ci
-npx cypress verify
 ```
 
-Se ainda não houver `package-lock.json`, gere-o uma única vez com:
+### Executar o teste Smoke
 
 ```bash
-npm install
+npx cypress run --spec "cypress/e2e/00-smoke/formulario.cy.js"
 ```
 
-Depois versione o `package-lock.json` e use `npm ci` nas próximas instalações e no CI.
-
-## Configuração de credenciais
-
-1. Copie `cypress.env.example.json` para `cypress.env.json`.
-2. Preencha somente com credenciais fictícias/de teste autorizadas.
-3. Nunca versione `cypress.env.json` — ele já está no `.gitignore`.
-4. No GitHub, configure os Secrets:
-   - `CYPRESS_USER_EMAIL`
-   - `CYPRESS_USER_PASSWORD`
-
-Não use dados pessoais reais em evidências, prompts ou arquivos do repositório. Use uma caixa de e-mail de teste/temporária quando permitido.
-
-## Executar
+Para abrir a interface do Cypress:
 
 ```bash
-npm run cy:open
-npm run cy:run
-npm run cy:run:smoke
+npx cypress open
 ```
 
-O fluxo `@smoke` é o cenário de cadastro positivo. **Antes da primeira execução**, confira os seletores `data-testid` nos Page Objects e ajuste-os para os atributos realmente existentes na aplicação.
+## 🧪 Automação implementada
 
-## Cucumber e Gherkin
+Foi criado um teste Smoke com Cypress para verificar o carregamento da página de cadastro.
 
-Os arquivos `.feature` ficam em `cypress/e2e/`. Os Step Definitions ficam em `cypress/support/step_definitions/`.
+**Arquivo:** `cypress/e2e/00-smoke/formulario.cy.js`
 
-## Automação: estado e limitações conhecidas
+O teste verifica se os seguintes campos estão visíveis:
 
-- A configuração Cypress + Cucumber está preparada.
-- O Page Object de cadastro centraliza seletores de exemplo.
-- Os seletores `data-testid` são placeholders e precisam ser inspecionados/substituídos.
-- Alguns passos dos fluxos de pós-cadastro, busca e recuperação ainda não têm implementação automatizada completa.
-- A sessão `cy.session()` está demonstrada em `cypress/support/commands.js`, mas o fluxo de login e a validação de sessão dependem de seletores/URL reais.
-- Não marque cenários como aprovados até executá-los e guardar evidências.
+- Nome.
+- Sobrenome.
+- E-mail.
 
-Prefira seletores estáveis (`data-testid`, `data-cy` ou roles acessíveis) em vez de classes CSS que podem mudar com o layout.
+### Resultado da execução
 
-## CI/CD — GitHub Actions
+- 1 teste aprovado.
+- 0 testes reprovados.
 
-O workflow `.github/workflows/cypress.yml` executa em `push`, `pull_request` e manualmente. Adicione os dois GitHub Secrets antes de depender de cenários que exigem autenticação.
+O teste foi executado localmente e também no GitHub Actions.
 
-Os vídeos e screenshots são publicados como artefatos da execução. O relatório HTML/Mochawesome pode ser adicionado após validar a configuração local de reporter.
+**Importante:** os demais cenários Gherkin fazem parte da documentação e da estrutura do projeto, mas ainda não possuem automação completa validada. Portanto, não são apresentados como testes aprovados.
 
-## Segurança
+## 🔄 CI/CD — GitHub Actions
 
-- `cypress.env.json` não deve ser commitado.
-- `cypress.env.example.json` contém apenas placeholders.
-- Credenciais no CI devem ficar em GitHub Secrets.
-- Nunca registrar tokens, senhas, e-mails pessoais ou dados sensíveis em screenshots.
-- Use contas de teste autorizadas e dados fictícios.
-- Revise o histórico Git antes da entrega. Se um segredo for publicado, revogue-o/rotacione-o imediatamente; removê-lo do arquivo atual não apaga o histórico.
+Foi configurado o workflow:
 
-## Rollback
+`.github/workflows/cypress.yml`
 
-Para reverter um commit publicado sem reescrever o histórico:
+O pipeline executa automaticamente em:
 
-```bash
-git revert <hash-do-commit>
-git push
-```
+- Push na branch `main` ou `master`.
+- Pull Request direcionado a essas branches.
 
-Para mudanças locais ainda não commitadas, use `git restore <arquivo>` somente depois de confirmar que não precisa preservar as alterações.
+### Etapas do pipeline
 
-## Testes não funcionais
+1. Download do código.
+2. Configuração do Node.js.
+3. Instalação das dependências.
+4. Execução do teste Smoke.
+5. Armazenamento de vídeos e screenshots como artefatos, quando gerados.
 
-Consulte `docs/` para os modelos de execução manual de:
-- Acessibilidade (teclado, leitor de tela, contraste e Lighthouse).
-- Performance (Lighthouse e DevTools).
-- Responsividade (350–450px e acima de 1024px).
-- Plano teórico de carga para 30 usuários simultâneos.
+**Resultado:** execução mais recente concluída com sucesso no GitHub Actions.
 
-**Não execute carga/estresse no staging.** O plano é apenas teórico, conforme o escopo do desafio.
+Foi identificado um aviso de compatibilidade relacionado ao Node.js 20 nas versões das Actions utilizadas. O aviso não impediu a execução.
 
-## Uso de IA
+[Consultar execuções do GitHub Actions](https://github.com/yuritiango/desafio-qa-lacrei-saude-3/actions)
 
-A IA pode apoiar revisão de Gherkin, estruturação de documentação e sugestões de refatoração. Todo conteúdo gerado deve ser revisado e validado contra o comportamento real. Limitações a registrar: seletores inventados/instáveis, falsos positivos, cobertura incompleta e risco de assumir mensagens que não foram observadas. Não enviar credenciais ou dados pessoais em prompts.
+## 📊 Testes não funcionais
 
-## Entrega
+Foram realizadas atividades de avaliação e documentação relacionadas a:
 
-- [ ] Adicionar link público do Notion neste README.
-- [ ] Validar todos os seletores e steps automatizados.
-- [ ] Executar os cenários manuais em Desktop e Mobile.
-- [ ] Registrar bugs com evidências sem dados pessoais.
-- [ ] Executar acessibilidade, performance e responsividade.
-- [ ] Configurar GitHub Secrets e validar Actions.
-- [ ] Anexar relatórios e evidências.
+- Acessibilidade.
+- Responsividade.
+- Performance.
+- Planejamento de testes de carga.
+
+Os resultados e evidências devem ser consultados na documentação correspondente do projeto.
+
+O plano de carga é teórico. Não foram realizados testes de estresse no ambiente de staging.
+
+## 🔐 Segurança
+
+- Não compartilhar credenciais reais no repositório.
+- Manter arquivos locais de configuração e credenciais fora do versionamento.
+- Utilizar contas e dados fictícios autorizados para testes.
+- Não incluir informações pessoais em screenshots ou relatórios.
+
+## 🤖 Uso de inteligência artificial
+
+A inteligência artificial foi utilizada como ferramenta de apoio para organização da documentação, revisão de cenários e orientação durante o desenvolvimento da automação.
+
+As sugestões foram revisadas e devem ser validadas de acordo com o comportamento observado na aplicação.
